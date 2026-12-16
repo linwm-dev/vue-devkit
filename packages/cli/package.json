@@ -1,0 +1,63 @@
+{
+  "name": "@vue-devkit/cli",
+  "version": "0.1.0",
+  "description": "Vue 3 工程工具链命令行：创建项目（单项目 / monorepo）、检查一致性、升级工程配置",
+  "type": "module",
+  "license": "MIT",
+  "author": "linweimin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lwm-xiaoxia/vue-devkit.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/lwm-xiaoxia/vue-devkit/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/lwm-xiaoxia/vue-devkit/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "cli",
+    "scaffold",
+    "monorepo",
+    "toolchain",
+    "upgrade"
+  ],
+  "bin": {
+    "vue-devkit": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "schema",
+    "baseline.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/api.d.ts",
+      "default": "./dist/api.js"
+    },
+    "./baseline.json": "./baseline.json",
+    "./package.json": "./package.json",
+    "./schema/manifest.schema.json": "./schema/manifest.schema.json"
+  },
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && tsc -p tsconfig.build.json",
+    "type-check": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "prettier": "catalog:baseline",
+    "yaml": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:baseline",
+    "@vue-devkit/config": "workspace:*",
+    "typescript": "catalog:baseline"
+  },
+  "engines": {
+    "node": "^22.23.0 || ^24.18.0 || >=26.4.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,30 @@
+<!-- @if i18n -->
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+</script>
+
+<!-- @endif -->
+<template>
+  <main class="not-found-page">
+<!-- @if i18n -->
+    <h1 class="not-found-page__title">{{ t('notFound.title') }}</h1>
+    <RouterLink class="not-found-page__link" to="/">{{ t('notFound.backHome') }}</RouterLink>
+<!-- @else -->
+    <h1 class="not-found-page__title">页面不存在</h1>
+    <RouterLink class="not-found-page__link" to="/">返回首页</RouterLink>
+<!-- @endif -->
+  </main>
+</template>
+
+<style scoped lang="scss">
+.not-found-page {
+  padding: var(--app-spacing-lg);
+  text-align: center;
+
+  &__link {
+    color: var(--app-color-primary);
+  }
+}
+</style>

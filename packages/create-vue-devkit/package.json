@@ -1,0 +1,40 @@
+{
+  "name": "create-vue-devkit",
+  "version": "0.1.0",
+  "description": "pnpm create vue-devkit：用 vue-devkit 创建 Vue 3 项目（单项目或 pnpm monorepo）",
+  "type": "module",
+  "license": "MIT",
+  "author": "linweimin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lwm-xiaoxia/vue-devkit.git",
+    "directory": "packages/create-vue-devkit"
+  },
+  "homepage": "https://github.com/lwm-xiaoxia/vue-devkit/tree/main/packages/create-vue-devkit#readme",
+  "bugs": {
+    "url": "https://github.com/lwm-xiaoxia/vue-devkit/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "create",
+    "scaffold",
+    "template",
+    "monorepo"
+  ],
+  "bin": {
+    "create-vue-devkit": "./index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "dependencies": {
+    "@vue-devkit/cli": "workspace:*"
+  },
+  "engines": {
+    "node": "^22.23.0 || ^24.18.0 || >=26.4.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

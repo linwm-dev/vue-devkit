@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vue-devkit.json",
+  "description": "Vue 3 工程工具链的项目清单：项目结构、各项目的能力选项、接管的托管文件与登记的例外。",
+  "type": "object",
+  "required": ["version", "layout", "projects", "ownedFiles", "exceptions"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "description": "最近一次 create / upgrade 使用的工具链版本（SemVer），由 CLI 维护。",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "layout": {
+      "enum": ["single", "monorepo"],
+      "description": "single：单项目；monorepo：pnpm 工作区（apps/* + packages/*）。"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^@[a-z0-9][a-z0-9._-]*$",
+      "description": "monorepo 内部包的 npm scope。"
+    },
+    "projects": {
+      "type": "object",
+      "description": "项目路径（相对仓库根目录，单项目为 \".\"）→ 类型与能力选项。",
+      "minProperties": 1,
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": ["type", "features"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "app"
+              },
+              "features": {
+                "type": "object",
+                "required": ["ui", "router", "pinia", "i18n", "tsx", "unitTest", "e2e", "legacy"],
+                "additionalProperties": false,
+                "properties": {
+                  "ui": {
+                    "enum": ["element-plus", "vant", "none"],
+                    "description": "组件库；vant 同时启用 px → vw。"
+                  },
+                  "router": {
+                    "type": "boolean"
+                  },
+                  "pinia": {
+                    "type": "boolean"
+                  },
+                  "i18n": {
+                    "type": "boolean"
+                  },
+                  "tsx": {
+                    "type": "boolean"
+                  },
+                  "unitTest": {
+                    "type": "boolean",
+                    "description": "Vitest 单元与组件测试。"
+                  },
+                  "e2e": {
+                    "type": "boolean",
+                    "description": "Playwright 端到端测试。"
+                  },
+                  "legacy": {
+                    "type": "boolean",
+                    "description": "生成兼容旧浏览器的 legacy 产物。"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "features"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "library"
+              },
+              "features": {
+                "type": "object",
+                "required": ["vue", "unitTest"],
+                "additionalProperties": false,
+                "properties": {
+                  "vue": {
+                    "type": "boolean",
+                    "description": "包含 Vue 组件。"
+                  },
+                  "unitTest": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "propertyNames": {
+        "pattern": "^(\\.|(?!.*(^|/)\\.{1,2}(/|$))[^\\\\/:*?\"<>|]+(/[^\\\\/:*?\"<>|]+)*)$",
+        "description": "\".\" 表示单项目；monorepo 中为相对仓库根目录的 POSIX 路径，如 apps/web。"
+      }
+    },
+    "ownedFiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?!/)(?!.*(^|/)\\.{1,2}(/|$))[^\\\\:*?\"<>|]+$"
+      },
+      "description": "项目接管的托管文件（相对仓库根目录，只能登记托管文件），upgrade 不覆盖、check 不比对内容。",
+      "uniqueItems": true
+    },
+    "exceptions": {
+      "type": "array",
+      "description": "有意偏离工程外壳的地方，check 时列出以便定期复查。",
+      "items": {
+        "type": "object",
+        "required": ["id", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(eslint|tsconfig|version):\\S+$",
+            "description": "eslint:<规则名> / tsconfig:<compilerOptions|vueCompilerOptions>.<选项> / version:<包名>"
+          },
+          "project": {
+            "type": "string",
+            "description": "只对该项目生效（清单中的项目路径；monorepo 中 \".\" 表示工作区根目录的 package.json）。不写表示全局生效，version 例外此时也作用于共享的 catalog 与 overrides。"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "为什么需要这个例外。"
+          },
+          "review": {
+            "type": "string",
+            "description": "什么条件下复查或恢复。"
+          }
+        }
+      }
+    }
+  }
+}

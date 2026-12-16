@@ -1,0 +1,27 @@
+# @see: http://editorconfig.org
+
+root = true
+
+# 表示所有文件适用
+[*]
+# 设置文件字符集为 utf-8
+charset = utf-8
+# 控制换行类型（lf | cr | crlf）
+end_of_line = lf
+# 始终在文件末尾插入一个新行
+insert_final_newline = true
+# 缩进风格（tab | space）
+indent_style = space
+# 缩进大小
+indent_size = 2
+# 最大行长度，与 Prettier 的 printWidth 保持一致
+max_line_length = 100
+# 默认移除行尾空格
+trim_trailing_whitespace = true
+
+# 表示仅对 Markdown 文件适用以下规则
+[*.md]
+# 关闭最大行长度限制
+max_line_length = off
+# Markdown 可能使用行尾空格表示换行，因此不自动修剪
+trim_trailing_whitespace = false

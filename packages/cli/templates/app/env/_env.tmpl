@@ -1,0 +1,22 @@
+# 各环境共用的配置；环境专属的值写在 .env.<环境名> 中，本机临时调整写在 .env.<环境名>.local（不提交）。
+# 只有 VITE_ 开头的变量会暴露给浏览器端代码：不要在这里写密钥。
+
+# 部署基路径：以 / 开头和结尾，如 / 或 /admin/
+VITE_BASE_URL=/
+
+# 路由模式：hash | history（history 需要服务器把未知路径回退到 index.html）
+VITE_ROUTER_MODE=history
+
+# 开发服务器端口
+VITE_PORT=<%= port %>
+
+# 启动开发服务器后自动打开浏览器
+VITE_OPEN=false
+
+# 开发服务器启用 Vue DevTools
+VITE_DEVTOOLS=true
+
+# 构建时移除 console.log（console.warn / error 保留）
+VITE_REMOVE_CONSOLE=true
+
+# 打包分析报告不在这里开启，使用 pnpm build:analyze

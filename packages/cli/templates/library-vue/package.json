@@ -1,0 +1,10 @@
+{
+  "peerDependencies": {
+    "vue": "baseline"
+  },
+  "devDependencies": {
+    "sass-embedded": "baseline",
+    "stylelint": "baseline",
+    "vue": "baseline"
+  }
+}

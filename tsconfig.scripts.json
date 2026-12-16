@@ -1,0 +1,15 @@
+// 根目录的 JS 配置、scripts/ 下的命令行脚本与 create-vue-devkit 入口，按 JSDoc 做类型检查。
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "eslint.config.js",
+    "vitest.config.ts",
+    "scripts/**/*.mjs",
+    "packages/create-vue-devkit/index.js"
+  ],
+  "compilerOptions": {
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": true
+  }
+}

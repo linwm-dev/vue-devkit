@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "vant": "baseline"
+  },
+  "devDependencies": {
+    "postcss-px-to-viewport": "baseline"
+  }
+}

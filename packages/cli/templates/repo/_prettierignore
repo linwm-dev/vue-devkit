@@ -1,0 +1,4 @@
+# Prettier 3 已自动遵守 .gitignore，这里只补充仍受 Git 跟踪但不应格式化的文件。
+# 本文件由 vue-devkit 托管，项目自己的忽略规则请写在 .gitignore 中，或在 vue-devkit.json 的 ownedFiles 中接管本文件。
+pnpm-lock.yaml
+**/public/**

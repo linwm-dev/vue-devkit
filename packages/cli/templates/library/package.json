@@ -1,0 +1,16 @@
+{
+  "name": "<%= name %>",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "baseline",
+    "@vue-devkit/config": "toolchain",
+    "eslint": "baseline",
+    "typescript": "baseline",
+    "vue-tsc": "baseline"
+  }
+}

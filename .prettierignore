@@ -1,0 +1,15 @@
+# Prettier 3 已自动遵守 .gitignore，这里只补充仍受 Git 跟踪但不应格式化的文件。
+
+pnpm-lock.yaml
+
+# 由 scripts/sync-baseline.mjs 生成
+packages/*/baseline.json
+
+# changesets 生成的变更日志
+**/CHANGELOG.md
+
+# Markdown 文档保持作者排版，只改文档时不因排版差异让检查失败。
+*.md
+
+# 模板含条件标记，不是合法的源码；CLI 渲染后会按 Prettier 预设格式化，生成的项目由其自身的检查负责。
+packages/cli/templates/

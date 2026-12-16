@@ -1,0 +1,98 @@
+<script setup lang="ts">
+// @if pinia
+import { computed } from 'vue';
+import { storeToRefs } from 'pinia';
+// @else
+import { computed, ref } from 'vue';
+// @endif
+// @if ui=vant
+import { Button as VanButton } from 'vant';
+// @endif
+// @if i18n
+import { useI18n } from 'vue-i18n';
+// @endif
+
+// @if pinia
+import { useCounterStore } from '@/stores/counter';
+// @endif
+
+// @if i18n
+const { t } = useI18n();
+const pageTitle = computed(() => t('home.title'));
+// @else
+const pageTitle = '<%= title %>';
+// @endif
+
+/** 构建时间：确认浏览器加载的是哪一次构建。 */
+const buildTime = __APP_BUILD_TIME__;
+
+// @if pinia
+const counterStore = useCounterStore();
+const { count } = storeToRefs(counterStore);
+
+const handleIncrement = () => {
+  counterStore.increment();
+};
+// @else
+const count = ref(0);
+
+const handleIncrement = () => {
+  count.value += 1;
+};
+// @endif
+
+// @if i18n
+const countLabel = computed(() => t('home.clicks', { count: count.value }));
+const buildTimeLabel = computed(() => t('home.buildTime', { time: buildTime }));
+// @else
+const countLabel = computed(() => `点击次数：${String(count.value)}`);
+const buildTimeLabel = `构建时间：${buildTime}`;
+// @endif
+</script>
+
+<template>
+  <main class="home-page">
+    <h1 class="home-page__title">{{ pageTitle }}</h1>
+    <p class="home-page__build-time">{{ buildTimeLabel }}</p>
+<!-- @if ui=element-plus -->
+    <ElButton type="primary" @click="handleIncrement">{{ countLabel }}</ElButton>
+<!-- @elseif ui=vant -->
+    <VanButton type="primary" @click="handleIncrement">{{ countLabel }}</VanButton>
+<!-- @else -->
+    <button class="home-page__button" type="button" @click="handleIncrement">
+      {{ countLabel }}
+    </button>
+<!-- @endif -->
+  </main>
+</template>
+
+<style scoped lang="scss">
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-spacing-md);
+  align-items: center;
+  padding: var(--app-spacing-lg);
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  &__build-time {
+    margin: 0;
+    color: var(--app-color-text-secondary);
+  }
+// @if ui=none
+
+  &__button {
+    padding: 8px 16px;
+    color: var(--app-color-on-primary);
+    cursor: pointer;
+    background-color: var(--app-color-primary);
+    border: none;
+    border-radius: 4px;
+  }
+// @endif
+}
+</style>

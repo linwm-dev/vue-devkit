@@ -1,0 +1,20 @@
+import { defineEslintConfig } from '@vue-devkit/config/eslint';
+
+/**
+ * 规则来自 @vue-devkit/config 的预设；项目自己的规则作为后续参数追加。
+ * 关闭预设中的规则需要在 vue-devkit.json 登记 eslint:<规则名> 例外，否则加载配置时报错。
+ */
+export default await defineEslintConfig({
+  root: import.meta.dirname,
+  ui: '<%= ui %>',
+// @if tsx
+  tsx: true,
+// @endif
+// @if legacy
+  // 与 vite.config.ts 的 legacyChunks、package.json 的 browserslist 配套
+  legacy: true,
+// @endif
+// @if monorepo
+  workspace: { scope: '<%= scope %>' },
+// @endif
+});

@@ -1,0 +1,33 @@
+// 每个测试文件运行前执行：注册组件测试共用的全局插件。
+// @if ui=element-plus || i18n
+import { config } from '@vue/test-utils';
+// @endif
+// @if ui=element-plus
+import ElementPlus from 'element-plus';
+// @endif
+// @if pinia
+import { createPinia, setActivePinia } from 'pinia';
+// @endif
+// @if pinia
+import { beforeEach } from 'vitest';
+// @endif
+
+// @if i18n
+import { i18n } from '@/i18n';
+
+config.global.plugins.push(i18n);
+// @endif
+// @if ui=element-plus
+// 应用中 El* 组件由构建插件按需引入；测试不经过该插件，改为全量注册
+config.global.plugins.push(ElementPlus);
+// @endif
+// @if pinia
+
+// 每个用例使用全新的 Store 实例，避免状态在用例之间残留
+beforeEach(() => {
+  setActivePinia(createPinia());
+});
+// @endif
+// @if !ui=element-plus && !i18n && !pinia
+export {};
+// @endif

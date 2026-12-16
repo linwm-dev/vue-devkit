@@ -1,0 +1,9 @@
+// Playwright 端到端测试（playwright.config.ts 与 e2e/）：Node 中运行，page.evaluate 等回调运行在页面里。
+// 本文件由 vue-devkit 托管。
+{
+  "extends": "@vue-devkit/config/tsconfig/e2e.json",
+  "include": ["playwright.config.ts", "e2e/**/*.ts"],
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.e2e.tsbuildinfo"
+  }
+}

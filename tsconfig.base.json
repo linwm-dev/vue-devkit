@@ -1,0 +1,20 @@
+// 本仓库两个包（@vue-devkit/config、@vue-devkit/cli）共用的编译选项：发布为 Node 端 ESM。
+{
+  "extends": "@tsconfig/node22/tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "resolveJsonModule": true,
+    // 源码中的相对导入写 .ts 扩展名，编译时改写为 .js（TypeScript 5.7+）。
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node"],
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false
+  }
+}

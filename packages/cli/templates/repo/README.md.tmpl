@@ -1,0 +1,43 @@
+# <%= repoName %>
+
+基于 Vue 3 + Vite + TypeScript，工程配置由 [vue-devkit](https://www.npmjs.com/package/@vue-devkit/cli) 统一提供。
+
+## 开发
+
+```sh
+pnpm install
+<!-- @if single -->
+pnpm dev
+<!-- @else -->
+pnpm --filter <应用名> dev
+<!-- @endif -->
+```
+
+<!-- @if single -->
+| 命令              | 说明                                               |
+| ----------------- | -------------------------------------------------- |
+| `pnpm dev`        | 启动开发服务器（env/.env.dev）                     |
+| `pnpm build`      | 构建正式环境产物到 dist/prod                       |
+| `pnpm build:test` | 构建测试环境产物到 dist/test                       |
+| `pnpm check`      | 工程外壳、代码规范、类型检查与测试，提交前执行     |
+| `pnpm lint:fix`   | 自动修复代码规范问题                               |
+<!-- @else -->
+仓库结构：
+
+- `apps/*`：应用，各自独立开发、构建与部署；
+- `packages/*`：公共库，应用通过 `@scope/名称` 引用，只能使用 package.json `exports` 导出的入口。
+
+| 命令                                  | 说明                                       |
+| ------------------------------------- | ------------------------------------------ |
+| `pnpm check`                          | 核对工程外壳，并依次检查全部应用与公共库   |
+| `pnpm --filter <名称> <命令>`         | 在指定应用或公共库中执行命令               |
+| `pnpm exec vue-devkit add app <名称>`     | 新增应用                                   |
+| `pnpm exec vue-devkit add package <名称>` | 新增公共库                                 |
+<!-- @endif -->
+
+## 工程配置
+
+- ESLint、Stylelint、Prettier、TypeScript、Vite 等配置来自 `@vue-devkit/config`，项目只写差异；
+- `vue-devkit.json` 记录项目结构、能力选项，以及有意偏离预设的例外（必须写明原因）；
+- `pnpm exec vue-devkit check` 核对依赖版本、托管文件与 tsconfig 偏离；
+- `pnpm dlx @vue-devkit/cli@<目标版本> upgrade` 升级工程配置（先加 `--dry-run` 预览），执行后运行 `pnpm install && pnpm check` 并审查差异。

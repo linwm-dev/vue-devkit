@@ -1,0 +1,11 @@
+{
+  "managed": [
+    ".editorconfig",
+    ".gitattributes",
+    ".nvmrc",
+    ".prettierignore",
+    ".vscode/extensions.json",
+    ".vscode/settings.json"
+  ],
+  "merged": [".gitignore"]
+}

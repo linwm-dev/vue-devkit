@@ -1,0 +1,8 @@
+import { createPlaywrightConfig } from '@vue-devkit/config/playwright';
+
+/** 先构建再用 vite preview 测试打包后的页面；端口与开发服务器错开。 */
+export default createPlaywrightConfig({
+  port: <%= e2ePort %>,
+  // 与 env/.env 的 VITE_BASE_URL 一致，修改部署基路径时同步调整
+  basePath: '/',
+});

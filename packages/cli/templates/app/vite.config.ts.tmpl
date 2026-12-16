@@ -1,0 +1,66 @@
+import { resolve } from 'node:path';
+import {
+  createBuildOptions,
+  createBuildTimeDefine,
+  createCssOptions,
+  createEnvReader,
+  createPlugins,
+  createServerOptions,
+// @if i18n
+  createVueI18nDefine,
+// @endif
+  readCommonEnv,
+} from '@vue-devkit/config/vite';
+import { defineConfig } from 'vite';
+
+/** 支持的环境：与 env/.env.<环境名> 一一对应，同时是产物目录 dist/<环境名>。 */
+const ENVS = ['dev', 'test', 'prod'] as const;
+
+/**
+ * 只负责组装；各部分的默认做法见 @vue-devkit/config/vite，项目差异作为参数传入。
+ * @see https://vite.dev/config/
+ */
+export default defineConfig(async ({ command, mode }) => {
+  const root = import.meta.dirname;
+  const envDir = resolve(root, 'env');
+  const env = readCommonEnv(createEnvReader(mode, envDir, { envs: ENVS }), ENVS);
+
+  return {
+    envDir,
+    base: env.VITE_BASE_URL,
+    define: {
+      ...createBuildTimeDefine(),
+// @if i18n
+      ...createVueI18nDefine(),
+// @endif
+    },
+    resolve: { alias: { '@': resolve(root, 'src') } },
+    server: createServerOptions({ port: env.VITE_PORT, open: env.VITE_OPEN }),
+// @if ui=vant
+    // 移动端页面按设计稿宽度把 px 转为 vw（第三方库样式保持原样）
+    css: await createCssOptions({ viewport: { designWidth: 375 } }),
+// @else
+    css: await createCssOptions(),
+// @endif
+    build: createBuildOptions({
+      env: env.VITE_ENV,
+      ui: '<%= ui %>',
+      removeConsole: env.VITE_REMOVE_CONSOLE,
+    }),
+    plugins: await createPlugins({
+      root,
+      command,
+      env: env.VITE_ENV,
+      ui: '<%= ui %>',
+// @if tsx
+      tsx: true,
+// @endif
+// @if legacy
+      // 生成 legacy 产物，兼容 package.json 的 browserslist 中的旧浏览器（Chrome 64 / iOS 12 起）
+      legacyChunks: true,
+// @endif
+      devtools: env.VITE_DEVTOOLS,
+      report: env.VITE_REPORT,
+    }),
+  };
+});

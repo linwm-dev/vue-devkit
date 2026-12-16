@@ -1,0 +1,13 @@
+// 构建期与工具链代码（Vite / Vitest / ESLint / Stylelint 配置）运行在 Node 中，与浏览器端代码分开检查。
+// 本文件由 vue-devkit 托管，按 vue-devkit.json 中的能力选项生成。
+{
+  "extends": "@vue-devkit/config/tsconfig/node.json",
+// @if unitTest
+  "include": ["vite.config.ts", "vitest.config.ts", "eslint.config.js", "stylelint.config.js"],
+// @else
+  "include": ["vite.config.ts", "eslint.config.js", "stylelint.config.js"],
+// @endif
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+  }
+}

@@ -1,0 +1,31 @@
+# @if monorepo
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# @endif
+# Node.js 版本不满足 package.json 的 engines 时直接报错，而不只是警告。
+engineStrict: true
+
+# 让 package.json scripts 中的 `VAR=value 命令` 写法在 Windows 上同样可用。
+shellEmulator: true
+
+# pnpm 默认禁止依赖包执行安装脚本，需要逐个显式允许或拒绝。
+allowBuilds:
+  # sass 的可选依赖，仅供 sass 命令行 --watch 使用；Vite 通过 sass-embedded 的 API 编译样式。
+  '@parcel/watcher': false
+  # 安装脚本只在终端打印赞助提示，与功能无关。
+  core-js: false
+  # 平台二进制由 @esbuild/<平台> 可选依赖提供，安装脚本只做校验。
+  esbuild: false
+# @if monorepo
+
+# 依赖版本集中声明，各项目的 package.json 写 catalog:。
+# 受工具链基线管理的包由 vue-devkit upgrade 更新，vue-devkit check 核对。
+catalog:
+__CATALOG__
+# @endif
+
+# 由工具链基线管理（vue-devkit upgrade 更新）：统一传递依赖的版本，避免同一个包装出多份。
+overrides:
+__OVERRIDES__

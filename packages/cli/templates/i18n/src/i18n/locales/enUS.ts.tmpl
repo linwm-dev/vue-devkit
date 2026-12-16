@@ -1,0 +1,15 @@
+import type { zhCN } from './zhCN';
+
+export const enUS: typeof zhCN = {
+  home: {
+    title: '<%= title %>',
+    clicks: 'Clicks: {count}',
+    buildTime: 'Built at: {time}',
+  },
+// @if router
+  notFound: {
+    title: 'Page not found',
+    backHome: 'Back to home',
+  },
+// @endif
+};

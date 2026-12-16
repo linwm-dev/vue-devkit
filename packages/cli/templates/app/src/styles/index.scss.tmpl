@@ -1,0 +1,20 @@
+// 全局样式：设计变量与基础样式。颜色只在 src/styles 中定义，组件样式通过变量引用。
+// 组件自己的样式写在各组件的 <style scoped> 中。
+
+:root {
+  // 主色同时用作按钮底色与链接文字，比 Vue 品牌绿（#42b883）深一些，与白色的对比度约 5.2:1（WCAG AA 要求 4.5:1）
+  --app-color-primary: #2c7a56;
+  --app-color-on-primary: #fff;
+  --app-color-text: #213547;
+  --app-color-text-secondary: #606266;
+  --app-color-background: #fff;
+  --app-spacing-md: 16px;
+  --app-spacing-lg: 24px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--app-color-text);
+  background-color: var(--app-color-background);
+}

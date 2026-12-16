@@ -1,0 +1,10 @@
+import { defineEslintConfig } from '@vue-devkit/config/eslint';
+
+/**
+ * 规则来自 @vue-devkit/config 的预设；项目自己的规则作为后续参数追加。
+ * 关闭预设中的规则需要在 vue-devkit.json 登记 eslint:<规则名> 例外，否则加载配置时报错。
+ */
+export default await defineEslintConfig({
+  root: import.meta.dirname,
+  workspace: { scope: '<%= scope %>' },
+});

@@ -1,0 +1,23 @@
+// @if tsx
+import vueJsx from '@vitejs/plugin-vue-jsx';
+// @endif
+import { createVitestConfig } from '@vue-devkit/config/vitest';
+import { defineConfig } from 'vitest/config';
+
+/**
+ * 单元与组件测试：测试文件放在被测文件同级的 __tests__/ 目录，命名为 <被测文件名>.spec.ts。
+ * 依赖 DOM 的测试在文件顶部写 `@vitest-environment happy-dom`。
+ */
+export default defineConfig(
+  createVitestConfig(
+    {
+      root: import.meta.dirname,
+      // 与部署基路径一致；.test 是保留域名，不会解析到真实主机
+      pageUrl: 'https://app.example.test/',
+    },
+// @if tsx
+    // 与 vite.config.ts 一致：TSX 组件需要 JSX 插件编译
+    { plugins: [vueJsx()] },
+// @endif
+  ),
+);

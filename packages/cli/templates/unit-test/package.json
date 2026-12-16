@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "@vitest/coverage-istanbul": "baseline",
+    "@vue/test-utils": "baseline",
+    "happy-dom": "baseline",
+    "vitest": "baseline"
+  }
+}

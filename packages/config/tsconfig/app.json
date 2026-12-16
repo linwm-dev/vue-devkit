@@ -1,0 +1,38 @@
+// 浏览器端应用代码（src/）的编译选项，基于 Vue 官方推荐的 @vue/tsconfig
+// （已包含 strict、verbatimModuleSyntax、moduleResolution: bundler、jsxImportSource: vue 等）。
+// 项目的 tsconfig.app.json 继承本文件，只写 include、types、paths 与 tsBuildInfoFile。
+// 覆盖本文件已设置的选项属于「例外」，必须登记在 vue-devkit.json 的 exceptions 中（vue-devkit check 会核对）。
+{
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "compilerOptions": {
+    // 源码尽量使用新 API，兼容由构建负责：ES 内置 API 由 plugin-legacy 按产物用法从 core-js 补齐，
+    // 因此类型库按最新的正式标准开放；core-js 补不了的特性由 ESLint 的 es-x 规则拦截。
+    "lib": ["ES2025", "DOM", "DOM.Iterable"],
+    // 下标 / 索引签名访问的结果包含 undefined，强制处理越界与缺失键（用局部判断或可选链，不用 !）。
+    "noUncheckedIndexedAccess": true,
+    // 覆盖父类成员必须显式写 override，防止父类改名后子类方法悄悄失效。
+    "noImplicitOverride": true,
+    // 有返回值的函数需要明确处理各条返回路径。
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    // 不可达代码与未使用的标签作为错误，而非仅编辑器提示。
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false
+
+    // 有意不开启：
+    // - noUnusedLocals / noUnusedParameters：由 ESLint 的 @typescript-eslint/no-unused-vars 负责
+    //   （支持 _ 前缀豁免），同时开启会重复报错。
+    // - exactOptionalPropertyTypes：与 Vue、Element Plus、Vant 的类型声明冲突较多，@vue/tsconfig 同样暂缓。
+    // - noPropertyAccessFromIndexSignature：只强制索引签名属性改用方括号写法，属于风格约束；
+    //   取值可能不存在的风险已由 noUncheckedIndexedAccess 覆盖。
+    // - erasableSyntaxOnly：面向 Node 原生类型剥离；应用由 Vite（Oxc）编译，enum 等语法可正常使用。
+  },
+  "vueCompilerOptions": {
+    // 模板按严格模式检查：未声明的 props / 事件 / 指令 / 组件报错，v-model 类型严格匹配。
+    "strictTemplates": true,
+    // 透传属性纳入类型检查：写在组件上、最终落到根元素的属性按根元素校验。
+    "fallthroughAttributes": true,
+    // data-* 是标准的自定义数据属性，统一放行。
+    "dataAttributes": ["data-*"]
+  }
+}

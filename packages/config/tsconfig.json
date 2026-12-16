@@ -1,0 +1,8 @@
+// 本包源码的类型检查（不输出文件）；构建见 tsconfig.build.json。
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src/**/*.ts"],
+  "compilerOptions": {
+    "noEmit": true
+  }
+}

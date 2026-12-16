@@ -1,0 +1,11 @@
+// 发布产物：src/ 编译到 dist/，同时生成类型声明。测试文件不进入产物。
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/__tests__/**"],
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true
+  }
+}

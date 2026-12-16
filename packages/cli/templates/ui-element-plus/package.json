@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "element-plus": "baseline"
+  },
+  "devDependencies": {
+    "unplugin-element-plus": "baseline",
+    "unplugin-vue-components": "baseline"
+  }
+}

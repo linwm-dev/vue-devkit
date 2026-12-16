@@ -1,0 +1,45 @@
+{
+  "name": "vue-devkit",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Vue 3 工程工具链：共享配置预设、命令行工具与项目模板（支持单项目与 pnpm monorepo）",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lwm-xiaoxia/vue-devkit.git"
+  },
+  "scripts": {
+    "build": "pnpm -r --workspace-concurrency=1 run build",
+    "lint": "eslint . --max-warnings 0 && prettier . --check --cache",
+    "lint:fix": "eslint . --fix && prettier . --write --cache",
+    "type-check": "pnpm -r --workspace-concurrency=1 run type-check && tsc -p tsconfig.scripts.json",
+    "test": "vitest run",
+    "check": "node scripts/sync-baseline.mjs --check && pnpm build && pnpm lint && pnpm type-check && pnpm test",
+    "sync:baseline": "node scripts/sync-baseline.mjs",
+    "verify:templates": "node scripts/verify-templates.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version && pnpm sync:baseline",
+    "release": "pnpm check && changeset publish"
+  },
+  "prettier": "@vue-devkit/config/prettier",
+  "engines": {
+    "node": "^22.23.0 || ^24.18.0 || >=26.4.0"
+  },
+  "packageManager": "pnpm@12.15.0",
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@eslint/js": "catalog:baseline",
+    "@tsconfig/node22": "catalog:baseline",
+    "@types/node": "catalog:baseline",
+    "@vue-devkit/config": "workspace:*",
+    "eslint": "catalog:baseline",
+    "eslint-config-prettier": "catalog:baseline",
+    "globals": "catalog:baseline",
+    "prettier": "catalog:baseline",
+    "typescript": "catalog:baseline",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:baseline",
+    "yaml": "catalog:"
+  }
+}

@@ -1,0 +1,5 @@
+// 公共库入口：应用只能通过 package.json#exports 导出的这个入口使用本库。
+// @if vue
+export { default as BaseCard } from './components/BaseCard/BaseCard.vue';
+// @endif
+export { clamp } from './utils/clamp';

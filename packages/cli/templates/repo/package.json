@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "@vue-devkit/cli": "toolchain",
+    "prettier": "baseline"
+  }
+}

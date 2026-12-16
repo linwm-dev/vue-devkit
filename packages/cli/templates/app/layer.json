@@ -1,0 +1,3 @@
+{
+  "managed": ["tsconfig.json", "tsconfig.node.json"]
+}

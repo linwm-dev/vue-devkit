@@ -1,0 +1,2 @@
+# 测试环境（pnpm build:test）
+VITE_ENV=test

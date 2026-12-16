@@ -1,0 +1,15 @@
+// 类型检查入口（vue-tsc --build）：按运行环境拆分为多个子项目，互不泄漏类型。
+// 本文件由 vue-devkit 托管，按 vue-devkit.json 中的能力选项生成。
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.node.json" },
+// @if unitTest
+    { "path": "./tsconfig.vitest.json" },
+// @endif
+// @if e2e
+    { "path": "./tsconfig.e2e.json" },
+// @endif
+    { "path": "./tsconfig.app.json" }
+  ]
+}

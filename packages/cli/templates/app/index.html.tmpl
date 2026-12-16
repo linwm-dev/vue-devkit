@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+<!-- @if ui=vant -->
+    <!-- 不禁止缩放：低视力用户需要放大页面；viewport-fit=cover 让页面延伸到刘海屏安全区 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<!-- @else -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- @endif -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

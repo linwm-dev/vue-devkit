@@ -1,0 +1,27 @@
+// 构建期与工具链代码（Vite / Vitest / Playwright 配置、vite/ 下的拆分模块、ESLint / Stylelint 配置、命令行脚本）运行在 Node 中，
+// 与浏览器端代码分开检查，避免 DOM、vite/client 类型泄漏到 Node 代码，或 Node 类型泄漏到浏览器代码。
+// 项目的 tsconfig.node.json 继承本文件，只写 include 与 tsBuildInfoFile（路径按声明所在文件解析）。
+{
+  "extends": "@tsconfig/node22/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    // Vite 配置由 Vite 自行打包执行，按打包器语义解析模块。
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    // 相对导入写明 .ts 扩展名，兼容 Vite 的原生配置加载方式（configLoader: 'native'）。
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    // 对 JS 编写的工具配置文件同样做类型检查（依赖其 JSDoc 与各包自带的类型声明）。
+    "allowJs": true,
+    "checkJs": true,
+
+    // 与浏览器端配置（app.json）保持一致的额外严格性检查。
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false
+  }
+}

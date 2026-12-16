@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@vitest/coverage-istanbul": "baseline",
+    "happy-dom": "baseline",
+    "vitest": "baseline"
+  }
+}

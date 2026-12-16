@@ -1,0 +1,115 @@
+packages:
+  - 'packages/*'
+
+# pnpm 11+ 的项目级设置（.npmrc 只保留仓库与认证配置，其余设置写在这里）。
+
+# Node.js 版本不满足 package.json 的 engines 时直接报错，而不只是警告。
+engineStrict: true
+
+# 让 package.json scripts 中的 `VAR=value 命令` 写法在 Windows 上同样可用。
+shellEmulator: true
+
+# pnpm 10+ 默认禁止依赖包执行安装脚本，需要逐个显式允许。
+allowBuilds:
+  # sass 的可选依赖，仅供 sass 命令行 --watch 使用；Vite 通过 sass-embedded 的 API 编译样式。
+  '@parcel/watcher': false
+  # 安装脚本只在终端打印赞助提示，与功能无关。
+  core-js: false
+  # 平台二进制由 @esbuild/<平台> 可选依赖提供，安装脚本只做校验。
+  esbuild: false
+
+# ---------------------------------------------------------------------------------------------
+# 版本基线（唯一来源）
+#
+# catalogs.baseline：接入项目必须使用的版本。scripts/sync-baseline.mjs 把它写入
+# packages/config/baseline.json 与 packages/cli/baseline.json，`vue-devkit check` 按它核对项目依赖，
+# `vue-devkit create / upgrade` 按它写入版本号。只放「多个项目共用、版本不一致会出问题」的包。
+# 调整后执行 pnpm sync:baseline，并写一条 changeset（见 docs/release.md）。
+#
+# catalog（默认）：只给本仓库自己用的开发工具，不进入基线。
+# ---------------------------------------------------------------------------------------------
+catalogs:
+  baseline:
+    # ---- 运行时 ----
+    vue: 3.5.46
+    vue-router: 5.5.3
+    pinia: 4.1.0
+    vue-i18n: 11.4.24
+    # 模板不使用、但项目普遍会引入的库：只有项目声明了它们时才核对版本，统一多个项目的升级节奏
+    pinia-plugin-persistedstate: 4.7.1
+    axios: 1.21.1
+    dayjs: 1.11.23
+    element-plus: 2.14.7
+    '@element-plus/icons-vue': 2.3.2
+    vant: 4.10.2
+    # ---- 构建 ----
+    vite: 8.4.0
+    '@vitejs/plugin-vue': 6.0.11
+    '@vitejs/plugin-vue-jsx': 5.1.6
+    # 保持 8.2.3（依赖 core-js ^3.49.0）：需要锁定 core-js 3.49.0 的存量项目可自行在 overrides 中固定（3.50 起 polyfill 有变化，需真机回归）；
+    # 8.2.4 要求 core-js ^3.51.0，会让这类项目无法锁定。工具链本身不锁定 core-js，新项目解析到满足范围的最新版本。
+    '@vitejs/plugin-legacy': 8.2.3
+    browserslist: 4.29.6
+    postcss: 8.5.34
+    postcss-px-to-viewport: 1.1.1
+    sass-embedded: 1.108.2
+    rollup-plugin-visualizer: 7.3.0
+    vite-plugin-vue-devtools: 8.2.1
+    unplugin-vue-components: 32.1.0
+    unplugin-element-plus: 0.11.2
+    # ---- 类型 ----
+    typescript: 6.0.3
+    vue-tsc: 3.3.14
+    '@vue/tsconfig': 0.9.1
+    '@tsconfig/node22': 22.0.7
+    '@types/node': 22.20.7
+    # ---- 代码检查 ----
+    eslint: 10.16.0
+    '@eslint/js': 10.0.1
+    '@eslint-community/eslint-plugin-eslint-comments': 4.8.1
+    '@vue/eslint-config-typescript': 14.9.0
+    eslint-config-prettier: 10.1.9
+    eslint-plugin-check-file: 3.3.2
+    eslint-plugin-compat: 7.0.2
+    eslint-plugin-es-x: 10.1.0
+    eslint-plugin-perfectionist: 5.14.0
+    eslint-plugin-vue: 10.12.1
+    eslint-plugin-vuejs-accessibility: 2.6.3
+    vue-eslint-parser: 10.4.2
+    globals: 17.14.0
+    stylelint: 18.1.0
+    stylelint-config-html: 2.0.0
+    stylelint-config-recess-order: 7.10.2
+    stylelint-config-recommended-vue: 2.0.0
+    stylelint-config-standard-scss: 18.0.0
+    stylelint-order: 9.0.0
+    postcss-html: 2.0.1
+    prettier: 3.10.1
+    # ---- 测试 ----
+    vitest: 5.1.2
+    '@vitest/coverage-istanbul': 5.1.2
+    '@vue/test-utils': 2.6.0
+    happy-dom: 21.0.4
+    '@playwright/test': 1.65.1
+    '@axe-core/playwright': 4.14.1
+
+catalog:
+  '@changesets/cli': 3.2.0
+  typescript-eslint: 8.74.0
+  yaml: 2.9.1
+
+overrides:
+  # Stylelint 与 postcss-html 必须使用同一份 PostCSS。
+  postcss: 'catalog:baseline'
+  # TypeScript ESLint 的解析器、规则及作用域分析使用同一版本。
+  typescript-eslint: 8.74.0
+  '@typescript-eslint/eslint-plugin': 8.74.0
+  '@typescript-eslint/parser': 8.74.0
+  '@typescript-eslint/project-service': 8.74.0
+  '@typescript-eslint/scope-manager': 8.74.0
+  '@typescript-eslint/tsconfig-utils': 8.74.0
+  '@typescript-eslint/type-utils': 8.74.0
+  '@typescript-eslint/types': 8.74.0
+  '@typescript-eslint/typescript-estree': 8.74.0
+  '@typescript-eslint/utils': 8.74.0
+  '@typescript-eslint/visitor-keys': 8.74.0

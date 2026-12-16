@@ -1,0 +1,4 @@
+# 开发环境（pnpm dev、pnpm build:dev）
+VITE_ENV=dev
+
+VITE_REMOVE_CONSOLE=false

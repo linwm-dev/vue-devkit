@@ -1,0 +1,15 @@
+// 库代码（src/）的类型检查。库以源码形式被应用引用，由应用的构建工具编译，因此不输出文件。
+// 库内部使用相对路径导入：@ 别名在应用中指向应用自己的 src，不能在库里使用。
+{
+  "extends": "@vue-devkit/config/tsconfig/app.json",
+// @if vue
+  "include": ["src/**/*.ts", "src/**/*.vue"],
+// @else
+  "include": ["src/**/*.ts"],
+// @endif
+  "exclude": ["src/**/__tests__/**", "src/test-utils/**"],
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.lib.tsbuildinfo",
+    "types": []
+  }
+}

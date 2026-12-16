@@ -1,0 +1,156 @@
+{
+  "name": "@vue-devkit/config",
+  "version": "0.1.0",
+  "description": "Vue 3 项目共用的 ESLint、Stylelint、Prettier、TypeScript、Vite、Vitest、Playwright 预设",
+  "type": "module",
+  "license": "MIT",
+  "author": "linweimin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lwm-xiaoxia/vue-devkit.git",
+    "directory": "packages/config"
+  },
+  "homepage": "https://github.com/lwm-xiaoxia/vue-devkit/tree/main/packages/config#readme",
+  "bugs": {
+    "url": "https://github.com/lwm-xiaoxia/vue-devkit/issues"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "eslint-config",
+    "prettier-config",
+    "stylelint-config",
+    "tsconfig",
+    "vite",
+    "vitest",
+    "playwright"
+  ],
+  "files": [
+    "dist",
+    "tsconfig",
+    "baseline.json"
+  ],
+  "exports": {
+    "./eslint": {
+      "types": "./dist/eslint/index.d.ts",
+      "default": "./dist/eslint/index.js"
+    },
+    "./stylelint": {
+      "types": "./dist/stylelint/index.d.ts",
+      "default": "./dist/stylelint/index.js"
+    },
+    "./prettier": {
+      "types": "./dist/prettier.d.ts",
+      "default": "./dist/prettier.js"
+    },
+    "./vite": {
+      "types": "./dist/vite/index.d.ts",
+      "default": "./dist/vite/index.js"
+    },
+    "./vitest": {
+      "types": "./dist/vitest/index.d.ts",
+      "default": "./dist/vitest/index.js"
+    },
+    "./playwright": {
+      "types": "./dist/playwright/index.d.ts",
+      "default": "./dist/playwright/index.js"
+    },
+    "./tsconfig/app.json": "./tsconfig/app.json",
+    "./tsconfig/node.json": "./tsconfig/node.json",
+    "./tsconfig/e2e.json": "./tsconfig/e2e.json",
+    "./baseline.json": "./baseline.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && tsc -p tsconfig.build.json",
+    "type-check": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@vitejs/plugin-vue-jsx": "^5.1.6",
+    "eslint": "^10.16.0",
+    "postcss-px-to-viewport": "^1.1.1",
+    "prettier": "^3.10.1",
+    "stylelint": "^18.1.0",
+    "typescript": "^6.0.3",
+    "unplugin-element-plus": "^0.11.2",
+    "unplugin-vue-components": "^32.1.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    },
+    "@vitejs/plugin-vue-jsx": {
+      "optional": true
+    },
+    "postcss-px-to-viewport": {
+      "optional": true
+    },
+    "prettier": {
+      "optional": true
+    },
+    "stylelint": {
+      "optional": true
+    },
+    "unplugin-element-plus": {
+      "optional": true
+    },
+    "unplugin-vue-components": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "catalog:baseline",
+    "@eslint/js": "catalog:baseline",
+    "@tsconfig/node22": "catalog:baseline",
+    "@vitejs/plugin-legacy": "catalog:baseline",
+    "@vitejs/plugin-vue": "catalog:baseline",
+    "@vue/eslint-config-typescript": "catalog:baseline",
+    "@vue/tsconfig": "catalog:baseline",
+    "browserslist": "catalog:baseline",
+    "eslint-config-prettier": "catalog:baseline",
+    "eslint-plugin-check-file": "catalog:baseline",
+    "eslint-plugin-compat": "catalog:baseline",
+    "eslint-plugin-es-x": "catalog:baseline",
+    "eslint-plugin-perfectionist": "catalog:baseline",
+    "eslint-plugin-vue": "catalog:baseline",
+    "eslint-plugin-vuejs-accessibility": "catalog:baseline",
+    "globals": "catalog:baseline",
+    "postcss-html": "catalog:baseline",
+    "rollup-plugin-visualizer": "catalog:baseline",
+    "stylelint-config-html": "catalog:baseline",
+    "stylelint-config-recess-order": "catalog:baseline",
+    "stylelint-config-recommended-vue": "catalog:baseline",
+    "stylelint-config-standard-scss": "catalog:baseline",
+    "stylelint-order": "catalog:baseline",
+    "vite-plugin-vue-devtools": "catalog:baseline",
+    "vue-eslint-parser": "catalog:baseline"
+  },
+  "devDependencies": {
+    "@playwright/test": "catalog:baseline",
+    "@types/node": "catalog:baseline",
+    "@vitejs/plugin-vue-jsx": "catalog:baseline",
+    "eslint": "catalog:baseline",
+    "postcss": "catalog:baseline",
+    "postcss-px-to-viewport": "catalog:baseline",
+    "prettier": "catalog:baseline",
+    "stylelint": "catalog:baseline",
+    "typescript": "catalog:baseline",
+    "unplugin-element-plus": "catalog:baseline",
+    "unplugin-vue-components": "catalog:baseline",
+    "vite": "catalog:baseline",
+    "vitest": "catalog:baseline",
+    "vue": "catalog:baseline"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

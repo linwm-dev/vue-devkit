@@ -1,0 +1,16 @@
+// 工具链配置文件运行在 Node 中，与库代码分开检查。本文件由 vue-devkit 托管。
+{
+  "extends": "@vue-devkit/config/tsconfig/node.json",
+// @if unitTest && vue
+  "include": ["eslint.config.js", "stylelint.config.js", "vitest.config.ts"],
+// @elseif unitTest
+  "include": ["eslint.config.js", "vitest.config.ts"],
+// @elseif vue
+  "include": ["eslint.config.js", "stylelint.config.js"],
+// @else
+  "include": ["eslint.config.js"],
+// @endif
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+  }
+}

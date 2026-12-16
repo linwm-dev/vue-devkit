@@ -1,0 +1,40 @@
+{
+  "name": "<%= name %>",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode dev",
+    "build": "vite build --mode prod",
+    "build:dev": "vite build --mode dev",
+    "build:test": "vite build --mode test",
+    "build:analyze": "VITE_REPORT=true vite build --mode prod",
+    "preview": "vite preview --mode prod"
+  },
+  "dependencies": {
+    "vue": "baseline"
+  },
+  "devDependencies": {
+    "@types/node": "baseline",
+    "@vue-devkit/config": "toolchain",
+    "eslint": "baseline",
+    "sass-embedded": "baseline",
+    "stylelint": "baseline",
+    "typescript": "baseline",
+    "vite": "baseline",
+    "vue-tsc": "baseline"
+  },
+  "browserslist": [
+// @if legacy
+    "defaults",
+    "chrome >= 64",
+    "ios >= 12"
+// @else
+    "chrome >= 87",
+    "edge >= 88",
+    "firefox >= 78",
+    "safari >= 14",
+    "ios >= 14"
+// @endif
+  ]
+}
