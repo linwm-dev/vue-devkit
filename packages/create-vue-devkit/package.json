@@ -7,12 +7,12 @@
   "author": "linweimin",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lwm-xiaoxia/vue-devkit.git",
+    "url": "git+https://github.com/linwm-dev/vue-devkit.git",
     "directory": "packages/create-vue-devkit"
   },
-  "homepage": "https://github.com/lwm-xiaoxia/vue-devkit/tree/main/packages/create-vue-devkit#readme",
+  "homepage": "https://github.com/linwm-dev/vue-devkit/tree/main/packages/create-vue-devkit#readme",
   "bugs": {
-    "url": "https://github.com/lwm-xiaoxia/vue-devkit/issues"
+    "url": "https://github.com/linwm-dev/vue-devkit/issues"
   },
   "keywords": [
     "vue",

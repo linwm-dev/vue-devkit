@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lwm-xiaoxia/vue-devkit.git"
+    "url": "git+https://github.com/linwm-dev/vue-devkit.git"
   },
   "scripts": {
     "build": "pnpm -r --workspace-concurrency=1 run build",
