@@ -50,6 +50,7 @@ pnpm --filter web dev
 
 详见：
 
+- [Vue 3 项目规范](docs/standards/README.md)（单文件组件规范、目录结构与命名规范，及其自动检查对照）
 - [项目清单 vue-devkit.json](docs/manifest.md)
 - [项目差异与例外](docs/differences.md)
 - [升级工程配置](docs/upgrade.md)

@@ -1,12 +1,12 @@
-# Vue 3 中大型后台项目目录结构与命名规范
+# Vue 3 项目目录结构与命名规范
 
-**版本：V1.7.1（修正 `.d.ts`、常量、环境变量与 `stores/index.ts` 的规则边界，检查清单区分完整与部分自动检查）**  
+**版本：V1.8.0（迁入 vue-devkit 并通用化：去除具体项目示例，“本项目约定”统一为“本规范约定”）**  
 **适用技术栈：Vue 3 + Vite + TypeScript + Vue Router + Pinia + CSS / Sass（SCSS）/ Less 等样式方案**  
-**适用项目：中大型后台管理系统、IoT/平台型 Web 应用、多人协作或 AI 深度参与开发的长期维护项目**
+**适用项目：中大型 Web 应用（如后台管理系统、平台型应用），多人协作或 AI 深度参与开发的长期维护项目；小型应用可按需裁剪，标为“按需”的目录不要求创建**
 
 > 编制说明：由 GLM 5.3、Kimi K3、DeepSeek、GPT 6 Sol 初步讨论，最终由 Opus 5.5 和 GPT 6.1 Sol 共同修正、优化并定稿。
 
-> 这不是 Vue 官方规定的唯一目录树，而是一套建立在 Vue/Vite/Pinia/Vue Router 官方机制之上、结合中大型项目维护经验形成的工程约定。文档会明确区分“官方/生态约定”与“本项目约定”：“三级作用域”“应用级共享组件默认一组件一目录”“单布局使用 `layout/`”“`stores/modules/`”“独立 `env/`”“`AppXxx` = 应用壳层”等均属于用户确认后的**本项目工程约定**，不应误写成 Vue/Pinia/Vite 官方唯一标准。最重要的不是机械复制某个模板，而是在官方机制允许范围内，把项目自己的约定写清楚并持续一致执行。
+> 这不是 Vue 官方规定的唯一目录树，而是一套建立在 Vue/Vite/Pinia/Vue Router 官方机制之上、结合中大型项目维护经验形成的工程约定。文档会明确区分“官方/生态约定”与“本规范约定”：“三级作用域”“应用级共享组件默认一组件一目录”“单布局使用 `layout/`”“`stores/modules/`”“独立 `env/`”“`AppXxx` = 应用壳层”等均属于**本规范的工程约定**，不应误写成 Vue/Pinia/Vite 官方唯一标准。最重要的不是机械复制某个模板，而是在官方机制允许范围内，把项目自己的约定写清楚并持续一致执行。
 
 ---
 
@@ -19,7 +19,7 @@
 ### 0.2 规则来源
 
 1. **官方/生态明确规则或明确推荐**：例如 Vue 组件多词命名、Composable 使用 `useXxx`、Vite 的 `envDir`，以及 Vue Router 对路由组件动态导入的官方推荐等。
-2. **基于官方机制形成的本项目约定**：例如三级作用域、应用级共享组件默认一组件一目录、`stores/modules/`、独立 `env/`、`AppXxx` 表示应用壳层等。
+2. **基于官方机制形成的本规范约定**：例如三级作用域、应用级共享组件默认一组件一目录、`stores/modules/`、独立 `env/`、`AppXxx` 表示应用壳层等。
 3. **项目业务专属约定**：例如业务中的“应用”统一写作 `ApplicationXxx`，以及项目内部长期稳定使用的领域缩写。
 
 这三类的顺序不代表“官方一定比项目约定更适合当前项目”，只用于说明规则来源和适用边界。
@@ -117,7 +117,7 @@ project-name/
 ├─ .github/                              # GitHub 配置（按需）
 ├─ .vscode/                              # VS Code 团队配置（按需）
 ├─ docs/                                 # 项目文档
-├─ env/                                  # 本项目约定：集中管理 Vite 环境文件（D-ENV-001）
+├─ env/                                  # 本规范约定：集中管理 Vite 环境文件（D-ENV-001）
 │  ├─ .env                               # 所有 mode 公共变量
 │  ├─ .env.development                   # 开发环境
 │  ├─ .env.test                          # 测试环境
@@ -194,7 +194,7 @@ project-name/
 
 | 对象              | 命名方式        | 示例                                    |
 | ----------------- | --------------- | --------------------------------------- |
-| 项目目录          | `kebab-case`    | `homgar-admin-next/`                    |
+| 项目目录          | `kebab-case`    | `admin-console/`                    |
 | 固定职责目录      | lowercase       | `components/`, `router/`, `styles/`     |
 | 多词业务/页面目录 | `kebab-case`    | `smart-scene/`, `weather-config/`       |
 | 领域层目录        | 领域名称，`kebab-case` | `device/`, `smart-scene/`         |
@@ -527,7 +527,7 @@ router/
 
 ### D-ROUTER-002 Route View 直接动态导入具体页面
 
-Vue Router 官方将路由组件动态导入作为推荐实践；**本项目进一步收紧为 [MUST]：Route View 直接动态导入具体页面**，不通过 `views/index.ts` 汇总页面。
+Vue Router 官方将路由组件动态导入作为推荐实践；**本规范进一步收紧为 [MUST]：Route View 直接动态导入具体页面**，不通过 `views/index.ts` 汇总页面。
 
 ```ts
 component: () => import('@/views/system/user/UserListView.vue');
@@ -555,7 +555,7 @@ stores/
    └─ index.ts
 ```
 
-这是**本项目约定，不是 Pinia 官方默认目录结构**。Pinia 官方示例更常见的是将各 store 文件直接放在 `stores/` 下；本规范面向中大型项目，希望将 Store definitions 与 Pinia 本身的初始化、插件和类型基础设施明确分开，因此保留 `modules/` 层。
+这是**本规范约定，不是 Pinia 官方默认目录结构**。Pinia 官方示例更常见的是将各 store 文件直接放在 `stores/` 下；本规范面向中大型项目，希望将 Store definitions 与 Pinia 本身的初始化、插件和类型基础设施明确分开，因此保留 `modules/` 层。
 
 ### D-STORE-002 Store 文件独立，消费侧直接导入
 
@@ -598,7 +598,7 @@ i18n/
    └─ translate.ts
 ```
 
-`i18n` 表示完整国际化系统，`locales` 表示语言资源；`modules` 在本项目已经明确表示业务模块，不能在 i18n 中再次表示“语言文件集合”。
+`i18n` 表示完整国际化系统，`locales` 表示语言资源；`modules` 在本规范中已经明确表示业务模块，不能在 i18n 中再次表示“语言文件集合”。
 
 ### D-I18N-002 Locale 聚合与懒加载
 
@@ -797,7 +797,7 @@ components/
 
 页面级或业务域级的**简单局部组件允许直接平铺**，不为了形式统一机械套一层目录（见 D-VIEW-001 中 `user/components/` 的示例）。当局部组件逐渐形成独立组件单元，例如出现自己的子组件、资源、样式、测试、composable 等职责时，再目录化并使用 `PascalCase` 组件目录。
 
-> **来源说明：**“应用级共享组件默认一组件一目录”是本项目为中大型长期维护和 AI 协作选择的工程约定，Vue 官方并没有要求每个组件都必须独立成目录。
+> **来源说明：**“应用级共享组件默认一组件一目录”是本规范为中大型长期维护和 AI 协作选择的工程约定，Vue 官方并没有要求每个组件都必须独立成目录。
 
 **以下 D-COMP-002～008 是复杂页面的组织规则。** 当单个页面逐渐发展为包含大量业务区域、状态、请求、图表、表格、表单和交互逻辑的复杂页面时，不应继续把所有实现堆积在 `XxxView.vue` 或同一个扁平 `components/` 中。这些规则不是新的目录体系，而是“最近公共作用域”（D-SCOPE-001）和“组件单元目录化”（D-COMP-001）在页面内部的递归应用。
 
@@ -821,7 +821,7 @@ components/
 当页面内部存在多个相对独立且实现复杂的业务区域时，可以在页面 `components/` 下将每个区域组织成独立的 `PascalCase` 组件单元：
 
 ```text
-views/iot/device-detail/
+views/device/device-detail/
 ├─ DeviceDetailView.vue
 ├─ components/
 │  ├─ DeviceOverview/
@@ -940,7 +940,7 @@ UI 上表现为 Tab 并不意味着架构上必须是普通组件；是否成为
 
 ### D-NAME-003 `ProXxx`：增强型、可复用、无具体业务领域绑定的高阶组件
 
-如 `ProTable`、`ProDialog`、`ProForm`。可以拥有复杂内部状态、composable 和子组件，但不应直接绑定某个 User/Product/IoT 业务 API 或 Store。
+如 `ProTable`、`ProDialog`、`ProForm`。可以拥有复杂内部状态、composable 和子组件，但不应直接绑定某个 User/Product/Device 业务 API 或 Store。
 
 ### D-NAME-004 领域/功能组件直接使用完整业务语义
 
@@ -955,7 +955,7 @@ layout/components/LayoutHeader/components/
 ├─ HeaderAvatar.vue          # ✅ 而不是 AppLayoutHeaderAvatar.vue
 └─ HeaderSearch.vue
 
-views/iot/device-detail/components/DeviceTelemetry/components/
+views/device/device-detail/components/DeviceTelemetry/components/
 ├─ TelemetryChart.vue        # ✅ 而不是 DeviceTelemetryChart.vue
 ├─ TelemetryFilter.vue
 └─ TelemetryTable.vue
@@ -963,7 +963,7 @@ views/iot/device-detail/components/DeviceTelemetry/components/
 
 `HeaderAvatar`、`HeaderSearch` 如果只被 `LayoutHeader` 使用，就保持在 `LayoutHeader/components/` 下；如果未来跨出 `layout/` 子系统被其他应用级能力复用，再提升到 `src/components/` 或其他最近公共作用域。
 
-需要同时注意：Vue Style Guide 更偏向通过组件名表达紧耦合关系，而不是无限增加深层目录。本项目为了大型工程中的 colocation 和作用域边界，允许有限的组件内嵌套，但**持续出现 `components/components/components/...` 应视为重构信号**（D-COMP-004），重新评估是否应提升作用域、拆分模块或调整命名。
+需要同时注意：Vue Style Guide 更偏向通过组件名表达紧耦合关系，而不是无限增加深层目录。本规范为了大型工程中的 colocation 和作用域边界，允许有限的组件内嵌套，但**持续出现 `components/components/components/...` 应视为重构信号**（D-COMP-004），重新评估是否应提升作用域、拆分模块或调整命名。
 
 ---
 
@@ -1013,7 +1013,7 @@ layout/
 
 ### D-ENV-001 使用独立 `env/` 目录
 
-Vite 默认会从项目根目录寻找 `.env*`，这是官方最原生方案。本项目选择独立 `env/` 作为团队约定，并通过 `envDir: 'env'` 显式配置。原因：根目录更干净；所有环境配置集中；AI/开发者知道环境问题只查一个目录；后续增加环境不会持续污染根目录。
+Vite 默认会从项目根目录寻找 `.env*`，这是官方最原生方案。本规范选择独立 `env/` 作为工程约定，并通过 `envDir: 'env'` 显式配置。原因：根目录更干净；所有环境配置集中；AI/开发者知道环境问题只查一个目录；后续增加环境不会持续污染根目录。
 
 ```ts
 export default defineConfig({
@@ -1193,7 +1193,7 @@ Vite 官方并没有规定必须存在 `build/` 或 `vite/`，二者属于工程
 
 ### D-IMPORT-001 模块内相对路径，跨模块 `@` alias
 
-本项目统一约定 `@ → <projectRoot>/src`。Vite/构建器与 TypeScript/IDE 的 alias 解析必须保持一致；手工搭建项目时不要只配置一侧。
+本规范统一约定 `@ → <projectRoot>/src`。Vite/构建器与 TypeScript/IDE 的 alias 解析必须保持一致；手工搭建项目时不要只配置一侧。
 
 **[SHOULD] 同一模块/同一组件单元内部优先使用相对路径**，让局部依赖关系清晰：
 
@@ -1246,7 +1246,7 @@ import { useTheme } from '@/composables/useTheme';
 
 - [ ] `index.ts` 是否真的承担入口/Public API 职责？是否为了 re-export 客户端而无意义创建了 `api/index.ts`？（D-INDEX-001、D-API-001）
 - [ ] 是否出现 `src/utils/index.ts`、`src/components/index.ts` 等大型 barrel？（D-INDEX-002）
-- [ ] Router View 是否按照本项目 MUST 规则直接动态 import 具体页面？（D-ROUTER-002）
+- [ ] Router View 是否按照本规范 MUST 规则直接动态 import 具体页面？（D-ROUTER-002）
 - [ ] 启用 i18n lazy loading 时，`locales/index.ts` 是否避免静态 import 全部 locale？（D-I18N-002）
 - [ ] `@` alias 是否稳定指向 `src/`，且构建器与 TypeScript/IDE 配置一致？（D-IMPORT-001）〔自动：类型检查与构建会暴露两侧不一致〕
 - [ ] 模块内部是否优先相对路径、跨模块是否优先 `@`，是否出现 `../../../..` 跨模块依赖？（D-IMPORT-001）〔自动：`no-restricted-imports` 的 `patterns`〕
@@ -1287,7 +1287,7 @@ import { useTheme } from '@/composables/useTheme';
 | `login` 是否套 `auth/` | 领域化结构通常会写 `auth/login`，但只有单一登录页时 `auth/` 是空语义层 | D-VIEW-001 |
 | `layout/` vs `layouts/DefaultLayout/` | 早期方案为兼容多种布局设计为 `layouts/DefaultLayout/`，但项目长期只使用一套主布局，这一层集合和 `DefaultLayout/` 都没有新增真实语义 | D-LAYOUT-001 |
 | `types.ts` 还是 `types/index.ts` | 有模型建议以“超过 10/15 个类型”作为目录化触发条件，但这会形成缺乏语义依据的魔法数字；改为按作用域判断 | D-VIEW-003 |
-| 一组件一目录与深层 colocation | Vue Style Guide 更偏向通过组件名表达紧耦合关系，本项目更重视中大型工程的作用域和就近组织；保留有限 colocation，目录持续变深视为重构信号 | D-COMP-001、D-NAME-005 |
+| 一组件一目录与深层 colocation | Vue Style Guide 更偏向通过组件名表达紧耦合关系，本规范更重视中大型工程的作用域和就近组织；保留有限 colocation，目录持续变深视为重构信号 | D-COMP-001、D-NAME-005 |
 | 样式体系是否绑定 Sass | 早期文档以 Sass/SCSS 为默认样例，但真实项目也可能使用 Less、原生 CSS 或其他预处理器 | D-STYLE-001～003 |
 | 模块内相对路径 vs `@` alias | 全部使用 `@` 会削弱局部依赖关系，全部使用相对路径又容易出现跨模块的 `../../../..` | D-IMPORT-001 |
 | 极复杂页面如何继续拆分 | 部分方案建议引入 `sections/features/widgets/modules` 体系，或使用固定层数、文件数量、“四项满足 N 项”等数字阈值；最终改为把最近公共作用域和组件单元规则递归到页面内部，以语义综合判断 | D-COMP-002～008 |
@@ -1298,9 +1298,9 @@ import { useTheme } from '@/composables/useTheme';
 
 ## 附录 B. 形成方式
 
-本规范是在用户持续提出真实项目约束和偏好的基础上，通过多轮方案比较、反例讨论和交叉审阅形成。初步讨论与最终定稿的参与模型统一以文首「编制说明」为准。
+本规范是在维护者持续提出真实项目约束和偏好的基础上，通过多轮方案比较、反例讨论和交叉审阅形成。初步讨论与最终定稿的参与模型统一以文首「编制说明」为准。
 
-这些模型并非在同一实时会话中彼此直接通信，而是由用户把不同模型的意见带入讨论，再进行归纳、核对和裁决。**最终是否采纳某条规则，以用户确认后的项目决策为准，而不是以“多数模型同意”为准。**
+这些模型并非在同一实时会话中彼此直接通信，而是由维护者把不同模型的意见带入讨论，再进行归纳、核对和裁决。**最终是否采纳某条规则，以维护者确认后的决策为准，而不是以“多数模型同意”为准。**
 
 ## 附录 C. 官方/生态参考方向
 
@@ -1308,7 +1308,7 @@ import { useTheme } from '@/composables/useTheme';
 
 - Vue Style Guide：组件多词命名、SFC 文件命名、基础组件和紧耦合组件命名原则。
 - Vue Composables：`useXxx` 命名约定。
-- Vue Router：路由组件动态导入的官方推荐实践；本项目将其进一步收紧为 MUST。
+- Vue Router：路由组件动态导入的官方推荐实践；本规范将其进一步收紧为 MUST。
 - Pinia：Store 独立文件与 `stores/` 生态习惯。
 - Vite：`vite.config.ts`、环境变量加载规则、`envDir`、静态资源处理、`public/` 行为以及避免大型 barrel 的性能建议。
 - Vue I18n / Intlify：`locale`、`locales`、lazy-loading 语言资源的术语与实践。
@@ -1385,3 +1385,4 @@ import { useTheme } from '@/composables/useTheme';
 | V1.6 | 结构精简：规则编号化（`D-*`）；目录树每棵只保留一处；合并重复说明；裁定记录只保留有分歧的议题；口诀并入核心原则与决策速查；形成过程与参考方向移入附录。规则语义与 V1.5 一致。 |
 | V1.7 | 判定流程改为先职责后作用域（0.6）；偏离 MUST 须就近记录原因（0.4）；新增领域层（D-DOMAIN-001～002）、API 分层（D-API-001）、`.d.ts` 命名（D-FILE-005）、常量与缩写大小写（D-CODE-001～002）、Store / 路由 / i18n / 环境变量命名（D-STORE-003、D-ROUTER-003、D-I18N-003、D-ENV-006）与测试样本目录（D-FILE-003）；批量抑制文件禁止吸收新违规；pnpm 设置按锁定版本说明并注明 `allowBuilds` 最低版本；检查清单标注可自动检查的项。 |
 | V1.7.1 | D-FILE-005 区分手写维护的工具约定声明（`vite-env.d.ts`）与自动生成声明；D-CODE-001 允许由固定数据确定性生成的查询表使用大写常量名；D-ENV-006 数值类变量保持 `string`；D-STORE-002 允许 `stores/index.ts` 承担跨 store 初始化编排；检查清单区分〔自动〕与〔部分自动〕。 |
+| V1.8.0 | 迁入 vue-devkit 作为唯一维护来源并通用化：标题与适用范围去掉具体业务类型；示例项目名与业务域改为通用示例；“本项目约定”统一为“本规范约定”，形成方式中的“用户”改为“维护者”。规则编号与语义不变。 |
