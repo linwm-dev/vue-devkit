@@ -13,3 +13,6 @@ packages/*/baseline.json
 
 # 模板含条件标记，不是合法的源码；CLI 渲染后会按 Prettier 预设格式化，生成的项目由其自身的检查负责。
 packages/cli/templates/
+
+# 编辑器扩展在本地生成的运行时脚本：它自带的 .gitignore 位于子目录中，Prettier 只读取根目录的 .gitignore。
+.github/modernize/

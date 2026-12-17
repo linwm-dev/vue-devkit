@@ -14,6 +14,8 @@ export default defineConfig(
     'packages/cli/templates/**',
     '.verify/**',
     '*.timestamp-*.mjs',
+    // 编辑器扩展在本地生成的运行时脚本（自带 .gitignore，不入库）；ESLint 不读取嵌套的 .gitignore
+    '.github/modernize/**',
   ]),
   {
     linterOptions: {
