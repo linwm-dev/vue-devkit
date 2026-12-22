@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Vue 3 工程工具链：共享配置预设、命令行工具与项目模板（支持单项目与 pnpm monorepo）",
+  "description": "项目工程外壳和脚手架",
   "license": "MIT",
   "repository": {
     "type": "git",
